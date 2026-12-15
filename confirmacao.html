@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Confirmação | StreamNex AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #123044, #070e19 65%);
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+    padding: 24px;
+}
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    background: #0d1929;
+    border: 1px solid #00e6a0;
+    border-radius: 24px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: 0 0 35px #00e6a025;
+}
+
+.brand {
+    color: #00e6a0;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #9cb0c5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.symbol {
+    width: 85px;
+    height: 85px;
+    margin: 35px auto 24px;
+    border: 2px solid #00e6a0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #00e6a0;
+    font-size: 44px;
+    background: #00e6a012;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+p {
+    color: #b5c6d8;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.button {
+    display: block;
+    margin-top: 28px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #00e6a0;
+    color: #07121b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: #38bdf8;
+}
+
+footer {
+    border-top: 1px solid #24394c;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #8297ad;
+    font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+    <div class="brand">▷ STREAMNEX AI</div>
+    <div class="subtitle">Estúdio para criadores</div>
+
+    <div class="symbol" id="symbol">i</div>
+
+    <h1 id="title">Verificação de e-mail</h1>
+
+    <p id="message">
+        Retorne ao StreamNex AI e entre com
+        seu e-mail e senha para verificar sua conta.
+    </p>
+
+    <a class="button" href="./">
+        Acessar site oficial
+    </a>
+
+    <footer>
+        STREAMNEX AI © 2026<br>
+        Todos os direitos reservados.
+    </footer>
+</main>
+
+<script>
+const query = new URLSearchParams(location.search);
+const hash = new URLSearchParams(location.hash.slice(1));
+
+const error = query.has("error") ||
+              hash.has("error") ||
+              query.has("error_code") ||
+              hash.has("error_code");
+
+const type = hash.get("type") || query.get("type");
+const hasToken = hash.has("access_token");
+
+history.replaceState(null, "", location.pathname);
+
+const title = document.getElementById("title");
+const message = document.getElementById("message");
+const symbol = document.getElementById("symbol");
+
+if (error) {
+    title.textContent = "Link inválido ou expirado";
+    message.textContent =
+        "Solicite um novo link de confirmação pelo StreamNex AI.";
+    symbol.textContent = "!";
+    symbol.style.color = "#f59e0b";
+    symbol.style.borderColor = "#f59e0b";
+} else if (type === "signup" && hasToken) {
+    title.textContent = "Confirmação recebida!";
+    message.textContent =
+        "Retorne ao StreamNex AI e realize seu login para concluir o acesso à sua conta.";
+    symbol.textContent = "✓";
+}
+</script>
+
+</body>
+</html>
