@@ -1,0 +1,68 @@
+name: StreamNex AI - Discord
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notificar Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_ATUALIZACOES }}
+          VERSAO: ${{ github.event.release.tag_name }}
+          BETA: ${{ github.event.release.prerelease }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+
+          versao = os.environ.get("VERSAO") or "TESTE"
+          canal = "BETA" if os.environ.get("BETA") == "true" else "Estavel"
+
+          if versao == "TESTE":
+              canal = "Validacao"
+
+          payload = {
+              "allowed_mentions": {"parse": []},
+              "embeds": [{
+                  "title": "STREAMNEX AI | Nova atualizacao" if versao != "TESTE" else "STREAMNEX AI | Teste GitHub",
+                  "description": "Publicacao registrada pelo GitHub.",
+                  "color": 48895,
+                  "fields": [
+                      {"name": "Versao", "value": versao, "inline": True},
+                      {"name": "Canal", "value": canal, "inline": True}
+                  ],
+                  "footer": {
+                      "text": "StreamNex AI - Central Administrativa"
+                  }
+              }]
+          }
+
+          url = os.environ.get("RELEASE_URL")
+          if url:
+              payload["embeds"][0]["url"] = url
+
+          req = urllib.request.Request(
+              os.environ["WEBHOOK"],
+              data=json.dumps(payload).encode(),
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "StreamNexAI"
+              },
+              method="POST"
+          )
+
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  print("Discord:", response.status)
+          except Exception:
+              raise SystemExit("Falha no envio ao Discord") from None
+          PY
