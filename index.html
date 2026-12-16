@@ -4,10 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StreamNex AI - Editor de vídeos, cortes inteligentes, legendas automáticas e ferramentas para criadores de conteúdo.">
 <title>StreamNex AI | Tecnologia para Criadores</title>
+
 <style>
 * {
     box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
 }
 body {
     margin: 0;
@@ -53,6 +58,44 @@ header {
     border-radius: 8px;
     color: #00ff88;
 }
+.download-area {
+    margin-top: 30px;
+}
+.download-btn {
+    display: inline-block;
+    padding: 20px 32px;
+    background: linear-gradient(135deg, #00ff88, #00cfa0);
+    color: #05080f;
+    font-size: 19px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 0 25px #00ff8840;
+    transition: 0.3s;
+}
+.download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px #00ff8870;
+}
+.download-info {
+    color: #8998ab;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+.beta-notice {
+    max-width: 600px;
+    margin: 30px auto 0;
+    padding: 18px;
+    background: #0c1422;
+    border: 1px solid #1b3949;
+    border-radius: 10px;
+    color: #b8c5d6;
+    line-height: 1.7;
+}
+.beta-notice strong {
+    color: #00ff88;
+}
 section {
     padding: 50px 8%;
 }
@@ -85,6 +128,53 @@ section h2 {
     color: #b8c5d6;
     line-height: 1.6;
 }
+.installation {
+    background: #090e18;
+    border-top: 1px solid #1b3949;
+    border-bottom: 1px solid #1b3949;
+}
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+.step {
+    background: #0c1422;
+    border: 1px solid #1b3949;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #00ff88;
+    color: #05080f;
+    font-size: 22px;
+    font-weight: bold;
+}
+.step h3 {
+    color: #00ff88;
+}
+.step p {
+    color: #b8c5d6;
+    line-height: 1.6;
+}
+.release-link {
+    display: inline-block;
+    color: #00bfff;
+    margin-top: 15px;
+    text-decoration: none;
+}
+.release-link:hover {
+    text-decoration: underline;
+}
 footer {
     text-align: center;
     padding: 35px 20px;
@@ -97,27 +187,85 @@ footer a {
     display: inline-block;
     text-decoration: none;
 }
+.developer {
+    color: #00ff88;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+    .hero {
+        padding: 65px 20px;
+    }
+    .hero h2 {
+        font-size: 21px;
+    }
+    .download-btn {
+        width: 100%;
+        max-width: 380px;
+        font-size: 17px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
     <div class="logo">StreamNex AI</div>
 </header>
 
-<div class="hero">
+<div class="hero" id="download">
+
     <h1>StreamNex AI</h1>
+
     <h2>O futuro da criação de conteúdo</h2>
+
     <p>
         Uma plataforma desenvolvida para streamers,
         criadores de conteúdo e produtores digitais.
         Edite vídeos, crie cortes inteligentes, gere
         legendas e acompanhe seu crescimento.
+        Tudo em um único programa.
     </p>
-    <div class="status">Em desenvolvimento • Windows</div>
+
+    <div class="status">
+        V72.4.1 BETA • Disponível para Windows
+    </div>
+
+    <div class="download-area">
+
+        <a class="download-btn"
+           href="https://github.com/SalatielDev/streamnex-ai/releases/download/v72.4.1-beta/StreamNexAI_Setup.exe">
+            ↓ Baixar StreamNex AI BETA
+        </a>
+
+        <div class="download-info">
+            Windows • Instalador .EXE • Aproximadamente 287 MB
+            <br>
+            Gratuito durante a fase BETA
+        </div>
+
+        <a class="release-link"
+           href="https://github.com/SalatielDev/streamnex-ai/releases/tag/v72.4.1-beta"
+           target="_blank"
+           rel="noopener noreferrer">
+            Informações da versão
+        </a>
+
+    </div>
+
+    <div class="beta-notice">
+        <strong>ACESSO BETA POR CONVITE</strong>
+        <br>
+        O download está disponível, mas a ativação
+        do programa é destinada aos testadores convidados.
+        Esta versão está em fase de testes e poderá
+        apresentar erros.
+    </div>
+
 </div>
 
 <section>
+
     <h2>Conheça nossos recursos</h2>
 
     <div class="features">
@@ -129,7 +277,7 @@ footer a {
 
         <div class="card">
             <h3>Cortes Inteligentes</h3>
-            <p>Transforme momentos de lives em conteúdos curtos.</p>
+            <p>Transforme momentos de lives em conteúdos curtos com inteligência artificial.</p>
         </div>
 
         <div class="card">
@@ -148,18 +296,91 @@ footer a {
         </div>
 
         <div class="card">
+            <h3>Exportação Full HD</h3>
+            <p>Exporte conteúdos nos formatos horizontal e vertical.</p>
+        </div>
+
+        <div class="card">
+            <h3>Gerenciamento de Projetos</h3>
+            <p>Salve, organize e continue seus projetos com proteção criptográfica local.</p>
+        </div>
+
+        <div class="card">
             <h3>Integrações</h3>
             <p>Integrações com plataformas sociais em desenvolvimento.</p>
         </div>
 
+        <div class="card">
+            <h3>Atualizações Verificadas</h3>
+            <p>Sistema de verificação de assinatura digital das atualizações.</p>
+        </div>
+
     </div>
+
+</section>
+
+<section class="installation">
+
+    <h2>Como começar</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Baixe</h3>
+            <p>Faça o download do instalador oficial do StreamNex AI.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Instale</h3>
+            <p>Execute o instalador e siga as instruções na tela.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Crie sua conta</h3>
+            <p>Realize seu cadastro e confirme seu endereço de e-mail.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>Ative sua BETA</h3>
+            <p>Entre na sua conta e utilize o código de convite recebido.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section style="text-align:center">
+
+    <h2>Comece sua jornada com o StreamNex AI</h2>
+
+    <p style="color:#b8c5d6;line-height:1.8">
+        Crie mais. Edite melhor. Transforme seu conteúdo.
+    </p>
+
+    <a class="download-btn" href="#download">
+        Baixar versão BETA
+    </a>
+
 </section>
 
 <footer>
-    <p>StreamNex AI &copy; 2026</p>
+
+    <div class="logo">StreamNex AI</div>
+
     <p>Tecnologia desenvolvida para criadores.</p>
+
+    <p class="developer">Desenvolvido por Salatiel</p>
+
+    <p>StreamNex AI &copy; 2026 — Todos os direitos reservados.</p>
+
     <a href="terms.html">Termos de Serviço</a>
+
     <a href="privacy.html">Política de Privacidade</a>
+
 </footer>
 
 </body>
