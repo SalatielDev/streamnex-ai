@@ -228,13 +228,13 @@ footer a {
     </p>
 
     <div class="status">
-        V72.4.1 BETA • Disponível para Windows
+        V72.4.3 BETA • Disponível para Windows
     </div>
 
     <div class="download-area">
 
         <a class="download-btn"
-           href="https://github.com/SalatielDev/streamnex-ai/releases/download/v72.4.1-beta/StreamNexAI_Setup.exe">
+           href="https://github.com/SalatielDev/streamnex-ai/releases/download/v72.4.3-beta/StreamNexAI_Setup.exe">
             ↓ Baixar StreamNex AI BETA
         </a>
 
@@ -245,7 +245,7 @@ footer a {
         </div>
 
         <a class="release-link"
-           href="https://github.com/SalatielDev/streamnex-ai/releases/tag/v72.4.1-beta"
+           href="https://github.com/SalatielDev/streamnex-ai/releases/tag/v72.4.3-beta"
            target="_blank"
            rel="noopener noreferrer">
             Informações da versão
@@ -383,5 +383,67 @@ footer a {
 
 </footer>
 
+<script id="streamnex-versao-automatica">
+(async function () {
+    try {
+        const resposta = await fetch(
+            "https://api.github.com/repos/SalatielDev/streamnex-ai/releases?per_page=100",
+            {cache: "no-store"}
+        );
+
+        if (!resposta.ok) return;
+
+        const releases = await resposta.json();
+
+        const release = releases
+            .filter(r =>
+                !r.draft &&
+                /^v\d+\.\d+\.\d+(-beta)?$/i.test(r.tag_name) &&
+                r.assets.some(a => a.name === "StreamNexAI_Setup.exe")
+            )
+            .sort((a,b) =>
+                b.tag_name.localeCompare(
+                    a.tag_name, undefined, {numeric:true}
+                )
+            )[0];
+
+        if (!release) return;
+
+        const instalador = release.assets.find(
+            a => a.name === "StreamNexAI_Setup.exe"
+        );
+
+        const versao = release.tag_name
+            .toUpperCase()
+            .replace("-BETA", " BETA");
+
+        const walker = document.createTreeWalker(
+            document.body, NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+
+        while (node = walker.nextNode()) {
+            if (node.parentElement.closest("script,style")) continue;
+
+            node.nodeValue = node.nodeValue.replace(
+                /V72\.4\.3 BETA/g, versao
+            );
+        }
+
+        document.querySelectorAll("a[href]").forEach(a => {
+            if (a.href.includes("/releases/download/") &&
+                a.href.endsWith("/StreamNexAI_Setup.exe")) {
+                a.href = instalador.browser_download_url;
+            } else if (a.href.includes("/releases/tag/")) {
+                a.href = release.html_url;
+            }
+        });
+
+    } catch {
+        console.warn("Consulta de versao indisponivel.");
+    }
+})();
+</script>
 </body>
 </html>
