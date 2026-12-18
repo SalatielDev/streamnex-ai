@@ -205,7 +205,7 @@ footer a {
     }
 }
 </style>
-</head>
+<style>#planos-streamnex [hidden]{display:none!important}</style></head>
 
 <body>
 
@@ -408,7 +408,7 @@ Exporta&ccedil;&atilde;o com marca d'&aacute;gua</p>
 Cortes inteligentes<br>
 Legendas autom&aacute;ticas<br>
 Sem marca d'&aacute;gua</p>
-<button class="nex-btn" id="nex-pro" disabled>
+<button class="nex-btn" id="nex-pro">
 Assinar NEX PRO
 </button>
 </div>
@@ -421,7 +421,7 @@ Assinar NEX PRO
 Cortes inteligentes<br>
 Legendas autom&aacute;ticas<br>
 Sem marca d'&aacute;gua</p>
-<button class="nex-btn" id="nex-elite" disabled>
+<button class="nex-btn" id="nex-elite">
 Assinar NEX ELITE
 </button>
 </div>
@@ -508,8 +508,8 @@ Retomar pagamento pendente
     };
 
     function atualizarBotoes(){
-        el("nex-pro").disabled = ocupado || !permitido;
-        el("nex-elite").disabled = true;
+        el("nex-pro").disabled = ocupado;
+        el("nex-elite").disabled = ocupado;
         el("nex-entrar").disabled = ocupado;
     }
 
@@ -705,8 +705,8 @@ el("nex-cadastro").hidden = false;
         }
     };
 
-    el("nex-pro").onclick = async ()=>{
-        if(ocupado || !permitido || !token) return;
+    el("nex-elite").onclick = ()=>{alert("NEX ELITE disponivel em breve.");}; el("nex-pro").onclick = async ()=>{
+        if(ocupado) return; if(!token){el("nex-login").scrollIntoView(); msg("Entre ou crie sua conta para assinar."); return;} if(!permitido){msg("Conta aguardando liberacao para assinatura."); el("nex-login").scrollIntoView(); return;}
 
         if(!confirm("Contratar NEX PRO por R$ 29,90 mensais?")){
             return;
