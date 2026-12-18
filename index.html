@@ -443,6 +443,38 @@ Entrar
 </button>
 </form>
 
+
+<div id="nex-cadastro">
+<p>Ainda nao possui uma conta?</p>
+<button class="nex-btn" id="nex-criar" type="button">
+Criar conta gratuita
+</button>
+
+<form id="nex-cadastro-form" hidden>
+<input id="nex-nome" placeholder="Seu nome"
+autocomplete="name" required maxlength="100">
+
+<input id="nex-novo-email" type="email"
+placeholder="Seu e-mail" autocomplete="email" required>
+
+<input id="nex-nova-senha" type="password"
+placeholder="Crie uma senha" minlength="8"
+autocomplete="new-password" required>
+
+<p>
+<label>
+<input type="checkbox" id="nex-termos" required
+style="display:inline;width:auto">
+Aceito os <a href="terms.html" target="_blank" rel="noopener">Termos</a>
+e a <a href="privacy.html" target="_blank" rel="noopener">Politica de Privacidade</a>.
+</label>
+</p>
+
+<button class="nex-btn" type="submit" id="nex-confirmar">
+Cadastrar
+</button>
+</form>
+</div>
 <button class="nex-btn" id="nex-sair" hidden>
 Sair da conta
 </button>
@@ -541,7 +573,66 @@ Retomar pagamento pendente
         msg("Conta autorizada para contratar o NEX PRO.");
     }
 
-    el("nex-form").addEventListener("submit",async e=>{
+    
+el("nex-criar").onclick = ()=>{
+    el("nex-cadastro-form").hidden =
+        !el("nex-cadastro-form").hidden;
+};
+
+el("nex-cadastro-form").onsubmit = async e=>{
+    e.preventDefault();
+
+    if(ocupado || token) return;
+
+    ocupado = true;
+    atualizarBotoes();
+    el("nex-confirmar").disabled = true;
+    msg("Criando sua conta...");
+
+    try{
+        const r = await fetch(
+            base + "/auth/v1/signup",
+            {
+                method:"POST",
+                headers:{
+                    "apikey":key,
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    email:el("nex-novo-email").value.trim(),
+                    password:el("nex-nova-senha").value,
+                    data:{
+                        nome:el("nex-nome").value.trim()
+                    }
+                })
+            }
+        );
+
+        if(!r.ok){
+            throw new Error(
+                "Nao foi possivel cadastrar. Confira os dados ou tente novamente."
+            );
+        }
+
+        el("nex-email").value =
+            el("nex-novo-email").value.trim();
+
+        el("nex-cadastro-form").reset();
+        el("nex-cadastro-form").hidden = true;
+
+        msg("Confira seu e-mail para confirmar a conta. Depois, volte ao site e entre.");
+
+    }catch(e){
+        msg(e.message);
+    }finally{
+        el("nex-nova-senha").value = "";
+        el("nex-confirmar").disabled = false;
+        ocupado = false;
+        atualizarBotoes();
+    }
+};
+
+el("nex-form").addEventListener("submit",async e=>{
         e.preventDefault();
         if(ocupado) return;
 
@@ -573,6 +664,7 @@ Retomar pagamento pendente
 
             token = dados.access_token;
             el("nex-form").hidden = true;
+el("nex-cadastro").hidden = true;
             el("nex-sair").hidden = false;
 
             await status();
@@ -593,6 +685,7 @@ Retomar pagamento pendente
         token = null;
         permitido = false;
         el("nex-form").hidden = false;
+el("nex-cadastro").hidden = false;
         el("nex-sair").hidden = true;
         el("nex-retomar").hidden = true;
         el("nex-retomar").removeAttribute("href");
