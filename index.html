@@ -210,7 +210,7 @@ footer a {
 <body>
 
 <header>
-    <div class="logo">StreamNex AI</div>
+    <div class="logo">StreamNex AI</div><a href="#planos-streamnex" style="color:#00ff88;margin:15px">Planos e assinaturas</a>
 </header>
 
 <div class="hero" id="download">
@@ -317,6 +317,325 @@ footer a {
 
     </div>
 
+</section>
+
+
+<section id="planos-streamnex">
+<style>
+#planos-streamnex {
+    text-align:center;
+    scroll-margin-top:30px;
+}
+.nex-plans {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+    max-width:1100px;
+    margin:35px auto;
+}
+.nex-plan {
+    --accent:#38bdf8;
+    background:#0c1422;
+    border:1px solid var(--accent);
+    border-radius:18px;
+    padding:30px 22px;
+    box-shadow:0 0 20px #0005;
+}
+.nex-plan.pro {--accent:#00ff88}
+.nex-plan.elite {--accent:#a77aff}
+.nex-plan h3 {color:var(--accent);font-size:25px}
+.nex-price {font-size:38px;font-weight:bold;color:#fff}
+.nex-plan p {color:#b8c5d6;line-height:1.8}
+.nex-btn {
+    display:inline-block;
+    background:var(--accent,#00ff88);
+    color:#05080f;
+    border:0;
+    border-radius:10px;
+    padding:14px 22px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+}
+.nex-btn:disabled {opacity:.4;cursor:not-allowed}
+#nex-login {
+    max-width:420px;
+    margin:25px auto;
+    padding:25px;
+    background:#0c1422;
+    border:1px solid #1b3949;
+    border-radius:16px;
+}
+#nex-login input {
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    margin:12px 0;
+    padding:14px;
+    color:#fff;
+    background:#05080f;
+    border:1px solid #294657;
+    border-radius:8px;
+}
+#nex-msg {
+    color:#b8c5d6;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+</style>
+
+<h2>Escolha seu pr&oacute;ximo n&iacute;vel</h2>
+<p>Mais criatividade. Mais possibilidades.</p>
+
+<div class="nex-plans">
+
+<div class="nex-plan">
+<h3>NEX START</h3>
+<div class="nex-price">R$ 0,00</div>
+<p>Por m&ecirc;s</p>
+<p>100 pontos mensais<br>
+Editor de v&iacute;deos<br>
+Cortes e legendas por pontos<br>
+Exporta&ccedil;&atilde;o com marca d'&aacute;gua</p>
+<a class="nex-btn" href="#download">Come&ccedil;ar gratuitamente</a>
+</div>
+
+<div class="nex-plan pro">
+<h3>NEX PRO</h3>
+<div class="nex-price">R$ 29,90</div>
+<p>Por m&ecirc;s</p>
+<p>1.000 pontos mensais<br>
+Cortes inteligentes<br>
+Legendas autom&aacute;ticas<br>
+Sem marca d'&aacute;gua</p>
+<button class="nex-btn" id="nex-pro" disabled>
+Assinar NEX PRO
+</button>
+</div>
+
+<div class="nex-plan elite">
+<h3>NEX ELITE</h3>
+<div class="nex-price">R$ 59,90</div>
+<p>Por m&ecirc;s</p>
+<p>3.000 pontos mensais<br>
+Cortes inteligentes<br>
+Legendas autom&aacute;ticas<br>
+Sem marca d'&aacute;gua</p>
+<button class="nex-btn" id="nex-elite" disabled>
+Assinar NEX ELITE
+</button>
+</div>
+
+</div>
+
+<div id="nex-login">
+<h3>Acesse sua conta StreamNex AI</h3>
+
+<form id="nex-form">
+<input id="nex-email" type="email"
+placeholder="Seu e-mail" autocomplete="username" required>
+
+<input id="nex-password" type="password"
+placeholder="Sua senha" autocomplete="current-password" required>
+
+<button class="nex-btn" id="nex-entrar" type="submit">
+Entrar
+</button>
+</form>
+
+<button class="nex-btn" id="nex-sair" hidden>
+Sair da conta
+</button>
+
+<p id="nex-msg" role="status" aria-live="polite">
+Entre com a mesma conta utilizada no aplicativo.
+</p>
+
+<a id="nex-retomar" class="nex-btn" hidden>
+Retomar pagamento pendente
+</a>
+</div>
+
+<p>Pagamento via Mercado Pago.</p>
+<p>Assinaturas mensais com cobran&ccedil;a recorrente.</p>
+<p>Disponibilidade limitada durante a valida&ccedil;&atilde;o financeira.</p>
+
+<script>
+(function(){
+    "use strict";
+
+    const base = "https://zdtmvszcyhefloftxnpw.supabase.co";
+    const key = "sb_publishable_tTp-WNl1Ly7XFrVNcVMdDg_dogfaKT8";
+    let token = null;
+    let ocupado = false;
+    let permitido = false;
+
+    const el = id => document.getElementById(id);
+    const msg = texto => {
+        el("nex-msg").textContent = texto;
+    };
+
+    function atualizarBotoes(){
+        el("nex-pro").disabled = ocupado || !permitido;
+        el("nex-elite").disabled = true;
+        el("nex-entrar").disabled = ocupado;
+    }
+
+    function checkoutSeguro(link){
+        const url = new URL(link);
+        if(url.origin !== "https://www.mercadopago.com.br" ||
+           url.username || url.password){
+            throw new Error("Endereco de pagamento invalido.");
+        }
+        return url.href;
+    }
+
+    async function checkout(acao, plano){
+        const r = await fetch(
+            base + "/functions/v1/streamnex-checkout",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json",
+                    "apikey":key,
+                    "Authorization":"Bearer " + token
+                },
+                body:JSON.stringify({acao,plano})
+            }
+        );
+
+        const dados = await r.json();
+
+        if(!r.ok || dados.sucesso === false){
+            throw new Error(dados.erro || "Checkout indisponivel.");
+        }
+
+        return dados;
+    }
+
+    async function status(){
+        permitido = false;
+        el("nex-retomar").hidden = true;
+        el("nex-retomar").removeAttribute("href");
+
+        const dados = await checkout("status");
+
+        if(dados.vendas_ativas !== true){
+            msg("Assinaturas ainda indisponiveis para esta conta.");
+            return;
+        }
+
+        if(dados.reserva_existente){
+            if(dados.checkout_url){
+                el("nex-retomar").href =
+                    checkoutSeguro(dados.checkout_url);
+                el("nex-retomar").hidden = false;
+                msg("Voce possui um pagamento pendente.");
+            }else{
+                msg("Existe uma assinatura ou reserva em processamento.");
+            }
+            return;
+        }
+
+        permitido = true;
+        msg("Conta autorizada para contratar o NEX PRO.");
+    }
+
+    el("nex-form").addEventListener("submit",async e=>{
+        e.preventDefault();
+        if(ocupado) return;
+
+        ocupado = true;
+        atualizarBotoes();
+        msg("Entrando...");
+
+        try{
+            const r = await fetch(
+                base + "/auth/v1/token?grant_type=password",
+                {
+                    method:"POST",
+                    headers:{
+                        "apikey":key,
+                        "Content-Type":"application/json"
+                    },
+                    body:JSON.stringify({
+                        email:el("nex-email").value.trim(),
+                        password:el("nex-password").value
+                    })
+                }
+            );
+
+            const dados = await r.json();
+
+            if(!r.ok || !dados.access_token){
+                throw new Error("E-mail ou senha invalidos.");
+            }
+
+            token = dados.access_token;
+            el("nex-form").hidden = true;
+            el("nex-sair").hidden = false;
+
+            await status();
+
+        }catch(e){
+            msg(e.message);
+        }finally{
+            el("nex-password").value = "";
+            ocupado = false;
+            atualizarBotoes();
+        }
+    });
+
+    el("nex-sair").onclick = async ()=>{
+        if(ocupado) return;
+
+        const anterior = token;
+        token = null;
+        permitido = false;
+        el("nex-form").hidden = false;
+        el("nex-sair").hidden = true;
+        el("nex-retomar").hidden = true;
+        el("nex-retomar").removeAttribute("href");
+        atualizarBotoes();
+        msg("Sessao encerrada.");
+
+        if(anterior){
+            try{
+                await fetch(base + "/auth/v1/logout?scope=local",{
+                    method:"POST",
+                    headers:{
+                        "apikey":key,
+                        "Authorization":"Bearer " + anterior
+                    }
+                });
+            }catch{}
+        }
+    };
+
+    el("nex-pro").onclick = async ()=>{
+        if(ocupado || !permitido || !token) return;
+
+        if(!confirm("Contratar NEX PRO por R$ 29,90 mensais?")){
+            return;
+        }
+
+        ocupado = true;
+        permitido = false;
+        atualizarBotoes();
+        msg("Preparando pagamento...");
+
+        try{
+            const dados = await checkout("assinar","PRO");
+            location.assign(checkoutSeguro(dados.checkout));
+        }catch(e){
+            msg(e.message + " Entre novamente para consultar a reserva.");
+        }finally{
+            ocupado = false;
+            atualizarBotoes();
+        }
+    };
+})();
+</script>
 </section>
 
 <section class="installation">
