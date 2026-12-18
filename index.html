@@ -591,7 +591,7 @@ el("nex-cadastro-form").onsubmit = async e=>{
 
     try{
         const r = await fetch(
-            base + "/auth/v1/signup",
+            base + "/auth/v1/signup?redirect_to=" + encodeURIComponent("https://salatieldev.github.io/streamnex-ai/confirmacao.html"),
             {
                 method:"POST",
                 headers:{
