@@ -411,6 +411,7 @@ Sem marca d'&aacute;gua</p>
 <button class="nex-btn" id="nex-pro">
 Assinar NEX PRO
 </button>
+<button type="button" class="nex-btn" id="nex-pix-pro" style="margin-top:12px">Pagar com Pix</button>
 </div>
 
 <div class="nex-plan elite">
@@ -424,6 +425,7 @@ Sem marca d'&aacute;gua</p>
 <button class="nex-btn" id="nex-elite">
 Assinar NEX ELITE
 </button>
+<button type="button" class="nex-btn" id="nex-pix-elite" style="margin-top:12px">Pagar com Pix</button>
 </div>
 
 </div>
@@ -483,13 +485,20 @@ Sair da conta
 Entre com a mesma conta utilizada no aplicativo.
 </p>
 
+<div id="nex-pix-area" hidden style="margin:20px 0;border:1px solid #1b3949;padding:15px;border-radius:12px">
+<h3>Pagamento Pix</h3><p id="nex-pix-info" role="status" aria-live="polite"></p>
+<img id="nex-pix-qr" alt="QR Code Pix" hidden style="width:100%;max-width:240px;background:white;padding:8px">
+<textarea id="nex-pix-code" readonly hidden aria-label="Pix copia e cola" style="width:100%;min-height:90px"></textarea>
+<button type="button" class="nex-btn" id="nex-pix-copy" hidden>Copiar código</button>
+<button type="button" class="nex-btn" id="nex-pix-check" style="margin-top:10px">Consultar pagamento</button>
+</div>
 <a id="nex-retomar" class="nex-btn" hidden>
 Retomar pagamento pendente
 </a>
 </div>
 
 <p>Pagamento via Mercado Pago.</p>
-<p>Assinaturas mensais com cobran&ccedil;a recorrente.</p>
+<p>Cartão: assinatura recorrente. Pix: pagamento mensal avulso, sem renovação automática.</p>
 <p>Disponibilidade limitada durante a valida&ccedil;&atilde;o financeira.</p>
 
 <script>
@@ -511,8 +520,90 @@ Retomar pagamento pendente
         el("nex-pro").disabled = ocupado;
         el("nex-elite").disabled = ocupado;
         el("nex-entrar").disabled = ocupado;
+        for(const id of ["nex-pix-pro","nex-pix-elite","nex-pix-check","nex-pix-copy"]) el(id).disabled = ocupado;
     }
 
+    let pixReserva = null;
+    const pixInfo = t => { el("nex-pix-info").textContent = t; };
+    function limparPix(){
+        pixReserva = null;
+        el("nex-pix-area").hidden = true;
+        mostrarCodigo({});
+        pixInfo("");
+    }
+    function mostrarCodigo(d){
+        const code = typeof d.copia_cola === "string" ? d.copia_cola : "";
+        el("nex-pix-code").value = code;
+        el("nex-pix-code").hidden = !code;
+        el("nex-pix-copy").hidden = !code;
+        const qr = el("nex-pix-qr");
+        qr.removeAttribute("src");
+        qr.hidden = true;
+        if(typeof d.qr_code === "string" && d.qr_code.length < 500000 && /^iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(d.qr_code)){
+            qr.src = "data:image/png;base64," + d.qr_code;
+            qr.hidden = false;
+        }
+    }
+    async function pix(acao, extra = {}){
+        const r = await fetch(base + "/functions/v1/streamnex-pix", {
+            method:"POST", cache:"no-store",
+            headers:{"Content-Type":"application/json", "apikey":key, "Authorization":"Bearer " + token},
+            body:JSON.stringify({acao,...extra})
+        });
+        const d = await r.json();
+        if(!r.ok || d.sucesso !== true) throw new Error(d.erro || "PIX_INDISPONIVEL");
+        return d;
+    }
+    async function consultarPix(){
+        mostrarCodigo({});
+        const r = await pix("recuperar");
+        if(!r.reserva_existente){
+            pixReserva = null;
+            pixInfo("Nenhum pagamento Pix ativo localizado.");
+            return false;
+        }
+        pixReserva = r.reserva;
+        if(r.revisao_necessaria){pixInfo("Reserva em revisão. Não faça outro pagamento."); return true;}
+        const d = await pix("consultar",{reserva:pixReserva});
+        if(d.status === "processed" && d.detalhe === "accredited" && d.pontos_liberados === true){
+            pixInfo("Pagamento confirmado e pontos liberados pelo servidor.");
+        }else if(d.status === "action_required"){
+            mostrarCodigo(d);
+            pixInfo("Pagamento pendente. Confira o valor e o recebedor no aplicativo do banco.");
+        }else if(d.status === "processed"){
+            pixInfo("Pagamento recebido. Aguarde a confirmação dos pontos pelo servidor.");
+        }else{
+            pixInfo("Status: " + String(d.status) + ". Aguarde a atualização do servidor.");
+        }
+        return true;
+    }
+    async function executarPix(plano){
+        if(ocupado) return;
+        if(!token){msg("Entre ou crie sua conta para usar Pix.");el("nex-login").scrollIntoView();return;}
+        ocupado = true; atualizarBotoes();
+        el("nex-pix-area").hidden = false;
+        el("nex-pix-area").scrollIntoView({block:"nearest"});
+        pixInfo("Consultando...");
+        try{
+            if(await consultarPix() || !plano) return;
+            const d = await pix("status");
+            if(d.pix_disponivel !== true || d.plano_autorizado !== plano){pixInfo("Pix ainda indisponível para este plano nesta conta.");return;}
+            const oferta = d.planos.find(p=>p.plano===plano);
+            if(!oferta || !confirm("Pagar NEX " + plano + " por " + Number(oferta.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) + " via Pix, sem renovação automática?")){pixInfo("Nenhuma cobrança criada.");return;}
+            const novo = await pix("gerar",{plano});
+            pixReserva = novo.reserva;
+            if(novo.status === "action_required") mostrarCodigo(novo);
+            pixInfo("Cobrança criada. Consulte o pagamento após pagar. Valor: " + Number(novo.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}));
+        }catch(e){mostrarCodigo({});pixInfo("Não foi possível concluir: " + e.message + ". Consulte novamente antes de tentar pagar.");}
+        finally{ocupado=false;atualizarBotoes();}
+    }
+    el("nex-pix-pro").onclick = ()=>executarPix("PRO");
+    el("nex-pix-elite").onclick = ()=>executarPix("ELITE");
+    el("nex-pix-check").onclick = ()=>executarPix(null);
+    el("nex-pix-copy").onclick = async ()=>{
+        try{await navigator.clipboard.writeText(el("nex-pix-code").value);pixInfo("Código copiado. Confira o recebedor e o valor antes de pagar.");}
+        catch{el("nex-pix-code").select();pixInfo("Selecione e copie o código manualmente.");}
+    };
     function checkoutSeguro(link){
         const url = new URL(link);
         if(url.origin !== "https://www.mercadopago.com.br" ||
@@ -683,6 +774,7 @@ el("nex-cadastro").hidden = true;
 
         const anterior = token;
         token = null;
+        limparPix();
         permitido = false;
         el("nex-form").hidden = false;
 el("nex-cadastro").hidden = false;
