@@ -215,6 +215,12 @@ footer a {
     min-height:44px;
 }
 </style>
+<style id="streamnex-beneficios">
+.nex-beneficios{text-align:left;line-height:1.65;color:#b8c5d6;padding-left:22px;margin:0 0 25px;width:100%}
+.nex-beneficios li{margin:8px 0}
+.nex-pontos-info{max-width:900px;margin:25px auto;padding:20px;background:#0c1422;border:1px solid #1b3949;border-radius:12px;color:#b8c5d6;line-height:1.7}
+.nex-pontos-info h3{color:#00ff88}
+</style>
 <style id="streamnex-checkout-v65">
 #planos-streamnex .nex-plan{display:flex;flex-direction:column;align-items:center}
 #planos-streamnex .nex-plan .nex-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:240px;min-height:48px;margin:auto auto 0;font: bold 15px Arial,sans-serif}
@@ -261,7 +267,7 @@ footer a {
         </div>
 
         <a class="release-link"
-           href="https://github.com/SalatielDev/streamnex-ai/releases/tag/v72.4.3-beta"
+           href="https://github.com/SalatielDev/streamnex-ai/releases/tag/v73.0.0"
            target="_blank"
            rel="noopener noreferrer">
             Informações da versão
@@ -407,10 +413,7 @@ footer a {
 <h3>NEX START</h3>
 <div class="nex-price">R$ 0,00</div>
 <p>Por m&ecirc;s</p>
-<p>100 pontos mensais<br>
-Editor de v&iacute;deos<br>
-Cortes e legendas por pontos<br>
-Exporta&ccedil;&atilde;o com marca d'&aacute;gua</p>
+<p>Para quem está começando</p><p><strong>100 pontos mensais</strong></p><ul class="nex-beneficios"><li>Editor de vídeos e cortes manuais</li><li>Cortes inteligentes e legendas por pontos</li><li>Exportação horizontal e vertical Full HD</li><li>Exportação com marca d’água</li><li>Gerenciamento de projetos</li></ul>
 <a class="nex-btn" href="#download">Come&ccedil;ar gr&aacute;tis</a>
 </div>
 
@@ -418,10 +421,7 @@ Exporta&ccedil;&atilde;o com marca d'&aacute;gua</p>
 <h3>NEX PRO</h3>
 <div class="nex-price">R$ 29,90</div>
 <p>Por m&ecirc;s</p>
-<p>1.000 pontos mensais<br>
-Cortes inteligentes<br>
-Legendas autom&aacute;ticas<br>
-Sem marca d'&aacute;gua</p>
+<p>Para quem produz com frequência</p><p><strong>1.000 pontos mensais</strong></p><ul class="nex-beneficios"><li>Editor de vídeos e cortes manuais</li><li>Cortes inteligentes e legendas por pontos</li><li>Exportação horizontal e vertical Full HD</li><li>Exportação sem marca d’água</li><li>Gerenciamento de projetos</li></ul>
 <button class="nex-btn" id="nex-pro">
 Assinar agora
 </button>
@@ -432,10 +432,7 @@ Assinar agora
 <h3>NEX ELITE</h3>
 <div class="nex-price">R$ 59,90</div>
 <p>Por m&ecirc;s</p>
-<p>3.000 pontos mensais<br>
-Cortes inteligentes<br>
-Legendas autom&aacute;ticas<br>
-Sem marca d'&aacute;gua</p>
+<p>Para produção intensiva</p><p><strong>3.000 pontos mensais</strong></p><ul class="nex-beneficios"><li>Editor de vídeos e cortes manuais</li><li>Cortes inteligentes e legendas por pontos</li><li>Exportação horizontal e vertical Full HD</li><li>Exportação sem marca d’água</li><li>Gerenciamento de projetos</li><li>3 vezes os pontos do PRO</li></ul>
 <button class="nex-btn" id="nex-elite">
 Assinar agora
 </button>
@@ -444,6 +441,7 @@ Assinar agora
 
 </div>
 
+<div class="nex-pontos-info"><h3>Como funcionam os pontos?</h3><p>Os pontos do seu plano são compartilhados entre cortes inteligentes e legendas automáticas. Cortes manuais e exportação não consomem pontos. Consulte o custo informado no aplicativo antes de iniciar o processamento.</p><p>Os planos pagos têm renovação mensal manual via Pix, sem cobrança automática.</p></div>
 <div id="nex-login">
 <h3>Acesse sua conta StreamNex AI</h3>
 
@@ -521,7 +519,7 @@ Retomar pagamento pendente
 
 <p>Pagamento via Mercado Pago.</p>
 <p>Pix: pagamento mensal avulso, sem renovação automática. Cartão: em breve.</p>
-<p>Disponibilidade limitada durante a valida&ccedil;&atilde;o financeira.</p>
+<p>Consulte a disponibilidade do pagamento ao entrar na sua conta.</p>
 
 <script>
 (function(){
@@ -879,7 +877,7 @@ el("nex-cadastro").hidden = false;
         Crie mais. Edite melhor. Transforme seu conteúdo.
     </p>
 
-    <a class="download-btn" href="#download">
+    <a class="download-btn" href="https://github.com/SalatielDev/streamnex-ai/releases/download/v73.0.0/StreamNexAI_Setup.exe">
         Baixar StreamNex AI V73.0 OFICIAL
     </a>
 
@@ -902,65 +900,22 @@ el("nex-cadastro").hidden = false;
 </footer>
 
 <script id="streamnex-versao-automatica">
-(async function () {
-    try {
-        const resposta = await fetch(
-            "https://api.github.com/repos/SalatielDev/streamnex-ai/releases?per_page=100",
-            {cache: "no-store"}
-        );
-
-        if (!resposta.ok) return;
-
-        const releases = await resposta.json();
-
-        const release = releases
-            .filter(r =>
-                !r.draft &&
-                /^v\d+\.\d+\.\d+(-beta)?$/i.test(r.tag_name) &&
-                r.assets.some(a => a.name === "StreamNexAI_Setup.exe")
-            )
-            .sort((a,b) =>
-                b.tag_name.localeCompare(
-                    a.tag_name, undefined, {numeric:true}
-                )
-            )[0];
-
-        if (!release) return;
-
-        const instalador = release.assets.find(
-            a => a.name === "StreamNexAI_Setup.exe"
-        );
-
-        const versao = release.tag_name
-            .toUpperCase()
-            .replace("-BETA", " BETA");
-
-        const walker = document.createTreeWalker(
-            document.body, NodeFilter.SHOW_TEXT
-        );
-
-        let node;
-
-        while (node = walker.nextNode()) {
-            if (node.parentElement.closest("script,style")) continue;
-
-            node.nodeValue = node.nodeValue.replace(
-                /V72\.4\.3 BETA/g, versao
-            );
-        }
-
-        document.querySelectorAll("a[href]").forEach(a => {
-            if (a.href.includes("/releases/download/") &&
-                a.href.endsWith("/StreamNexAI_Setup.exe")) {
-                a.href = instalador.browser_download_url;
-            } else if (a.href.includes("/releases/tag/")) {
-                a.href = release.html_url;
-            }
-        });
-
-    } catch {
-        console.warn("Consulta de versao indisponivel.");
-    }
+(async function(){
+ try {
+  const r=await fetch("https://api.github.com/repos/SalatielDev/streamnex-ai/releases/latest",{cache:"no-store"});
+  if(!r.ok) return;
+  const v=await r.json();
+  if(v.draft || v.prerelease || !/^v\d+\.\d+\.\d+$/.test(v.tag_name)) return;
+  const nums=v.tag_name.slice(1).split(".").map(Number);
+  if(nums[0]<73) return;
+  const base="https://github.com/SalatielDev/streamnex-ai/releases/";
+  const url=base+"download/"+v.tag_name+"/StreamNexAI_Setup.exe";
+  if(!v.assets.some(a=>a.name==="StreamNexAI_Setup.exe" && a.state==="uploaded" && a.browser_download_url===url)) return;
+  const label=v.tag_name.toUpperCase()+" OFICIAL";
+  document.querySelector(".hero .status").textContent=label+" • Disponível para Windows";
+  document.querySelectorAll("a.download-btn").forEach(a=>{a.href=url;a.textContent="Baixar StreamNex AI "+label;});
+  document.querySelector(".release-link").href=base+"tag/"+v.tag_name;
+ } catch { console.warn("Consulta de versão indisponível."); }
 })();
 </script>
 </body>
