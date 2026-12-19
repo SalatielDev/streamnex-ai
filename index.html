@@ -587,7 +587,7 @@ Retomar pagamento pendente
             return false;
         }
         pixReserva = r.reserva;
-        if(r.revisao_necessaria){pixInfo("Reserva em revisão. Não faça outro pagamento."); return true;}
+
         const d = await pix("consultar",{reserva:pixReserva});
         if(d.status === "processed" && d.detalhe === "accredited" && d.pontos_liberados === true){
             pixInfo("Pagamento confirmado e pontos liberados pelo servidor.");
