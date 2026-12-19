@@ -611,7 +611,7 @@ Retomar pagamento pendente
         try{
             if(await consultarPix() || !plano) return;
             const d = await pix("status");
-            if(d.pix_disponivel !== true || d.plano_autorizado !== plano){pixInfo("Pix ainda indisponível para este plano nesta conta.");return;}
+            if(d.pix_disponivel !== true || (d.vendas_publicas !== true && d.plano_autorizado !== plano)){pixInfo("Pix ainda indisponível para este plano nesta conta.");return;}
             const oferta = d.planos.find(p=>p.plano===plano);
             if(!oferta || !confirm("Pagar NEX " + plano + " por " + Number(oferta.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) + " via Pix, sem renovação automática?")){pixInfo("Nenhuma cobrança criada.");return;}
             const novo = await pix("gerar",{plano});
