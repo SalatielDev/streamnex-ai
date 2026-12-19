@@ -215,6 +215,12 @@ footer a {
     min-height:44px;
 }
 </style>
+<style id="streamnex-checkout-v65">
+#planos-streamnex .nex-plan{display:flex;flex-direction:column;align-items:center}
+#planos-streamnex .nex-plan .nex-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:240px;min-height:48px;margin:auto auto 0;font: bold 15px Arial,sans-serif}
+#nex-checkout .nex-btn{display:block;width:100%;margin:10px 0;min-height:44px}
+#nex-checkout p{line-height:1.6;color:#b8c5d6}
+</style>
 </head>
 
 <body>
@@ -302,7 +308,7 @@ footer a {
 
         <div class="card">
             <h3>Social Studio</h3>
-            <p>Crie sugestões de títulos, descrições e hashtags.</p>
+            <p>Lançamento em breve.</p>
         </div>
 
         <div class="card">
@@ -407,7 +413,7 @@ footer a {
 Editor de v&iacute;deos<br>
 Cortes e legendas por pontos<br>
 Exporta&ccedil;&atilde;o com marca d'&aacute;gua</p>
-<a class="nex-btn" href="#download">Come&ccedil;ar gratuitamente</a>
+<a class="nex-btn" href="#download">Come&ccedil;ar gr&aacute;tis</a>
 </div>
 
 <div class="nex-plan pro">
@@ -419,9 +425,9 @@ Cortes inteligentes<br>
 Legendas autom&aacute;ticas<br>
 Sem marca d'&aacute;gua</p>
 <button class="nex-btn" id="nex-pro">
-Assinar NEX PRO
+Assinar agora
 </button>
-<button type="button" class="nex-btn" id="nex-pix-pro" style="margin-top:12px">Pagar com Pix</button>
+
 </div>
 
 <div class="nex-plan elite">
@@ -433,9 +439,9 @@ Cortes inteligentes<br>
 Legendas autom&aacute;ticas<br>
 Sem marca d'&aacute;gua</p>
 <button class="nex-btn" id="nex-elite">
-Assinar NEX ELITE
+Assinar agora
 </button>
-<button type="button" class="nex-btn" id="nex-pix-elite" style="margin-top:12px">Pagar com Pix</button>
+
 </div>
 
 </div>
@@ -495,6 +501,14 @@ Sair da conta
 Entre com a mesma conta utilizada no aplicativo.
 </p>
 
+<div id="nex-checkout" hidden style="margin:20px 0;border:1px solid #294657;padding:18px;border-radius:12px">
+<h3 id="nex-checkout-title">Escolha o pagamento</h3>
+<p id="nex-checkout-price"></p>
+<p>Pix mensal avulso. Sem renovação automática. Renove manualmente a cada mês.</p>
+<button type="button" class="nex-btn" id="nex-pix-pay">Pagar com Pix</button>
+<button type="button" class="nex-btn" disabled>Cartão — em breve</button>
+<button type="button" class="nex-btn" id="nex-checkout-close">Voltar</button>
+</div>
 <div id="nex-pix-area" hidden style="margin:20px 0;border:1px solid #1b3949;padding:15px;border-radius:12px">
 <h3>Pagamento Pix</h3><p id="nex-pix-info" role="status" aria-live="polite"></p>
 <img id="nex-pix-qr" alt="QR Code Pix" hidden style="width:100%;max-width:240px;background:white;padding:8px">
@@ -508,7 +522,7 @@ Retomar pagamento pendente
 </div>
 
 <p>Pagamento via Mercado Pago.</p>
-<p>Cartão: assinatura recorrente. Pix: pagamento mensal avulso, sem renovação automática.</p>
+<p>Pix: pagamento mensal avulso, sem renovação automática. Cartão: em breve.</p>
 <p>Disponibilidade limitada durante a valida&ccedil;&atilde;o financeira.</p>
 
 <script>
@@ -530,7 +544,7 @@ Retomar pagamento pendente
         el("nex-pro").disabled = ocupado;
         el("nex-elite").disabled = ocupado;
         el("nex-entrar").disabled = ocupado;
-        for(const id of ["nex-pix-pro","nex-pix-elite","nex-pix-check","nex-pix-copy"]) el(id).disabled = ocupado;
+        for(const id of ["nex-pix-pay","nex-checkout-close","nex-sair","nex-pix-check","nex-pix-copy"]) el(id).disabled = ocupado;
     }
 
     let pixReserva = null;
@@ -607,8 +621,18 @@ Retomar pagamento pendente
         }catch(e){mostrarCodigo({});pixInfo("Não foi possível concluir: " + e.message + ". Consulte novamente antes de tentar pagar.");}
         finally{ocupado=false;atualizarBotoes();}
     }
-    el("nex-pix-pro").onclick = ()=>executarPix("PRO");
-    el("nex-pix-elite").onclick = ()=>executarPix("ELITE");
+    let planoEscolhido = null;
+    function abrirCheckout(plano){
+        if(ocupado) return;
+        planoEscolhido = plano;
+        el("nex-checkout-title").textContent = "NEX " + plano;
+        el("nex-checkout-price").textContent = plano === "PRO" ? "R$ 29,90 por mês" : "R$ 59,90 por mês";
+        el("nex-checkout").hidden = false;
+        if(!token) msg("Entre ou crie sua conta para continuar.");
+        el("nex-login").scrollIntoView({block:"start"});
+    }
+    el("nex-pix-pay").onclick = ()=>executarPix(planoEscolhido);
+    el("nex-checkout-close").onclick = ()=>{el("nex-checkout").hidden=true;planoEscolhido=null;};
     el("nex-pix-check").onclick = ()=>executarPix(null);
     el("nex-pix-copy").onclick = async ()=>{
         try{await navigator.clipboard.writeText(el("nex-pix-code").value);pixInfo("Código copiado. Confira o recebedor e o valor antes de pagar.");}
@@ -654,7 +678,7 @@ Retomar pagamento pendente
         const dados = await checkout("status");
 
         if(dados.vendas_ativas !== true){
-            msg("Assinaturas ainda indisponiveis para esta conta.");
+            msg("Conta conectada. Selecione um plano para consultar a disponibilidade do Pix.");
             return;
         }
 
@@ -785,6 +809,8 @@ el("nex-cadastro").hidden = true;
         const anterior = token;
         token = null;
         limparPix();
+        planoEscolhido = null;
+        el("nex-checkout").hidden = true;
         permitido = false;
         el("nex-form").hidden = false;
 el("nex-cadastro").hidden = false;
@@ -807,28 +833,8 @@ el("nex-cadastro").hidden = false;
         }
     };
 
-    el("nex-elite").onclick = ()=>{alert("NEX ELITE disponivel em breve.");}; el("nex-pro").onclick = async ()=>{
-        if(ocupado) return; if(!token){el("nex-login").scrollIntoView(); msg("Entre ou crie sua conta para assinar."); return;} if(!permitido){msg("Conta aguardando liberacao para assinatura."); el("nex-login").scrollIntoView(); return;}
-
-        if(!confirm("Contratar NEX PRO por R$ 29,90 mensais?")){
-            return;
-        }
-
-        ocupado = true;
-        permitido = false;
-        atualizarBotoes();
-        msg("Preparando pagamento...");
-
-        try{
-            const dados = await checkout("assinar","PRO");
-            location.assign(checkoutSeguro(dados.checkout));
-        }catch(e){
-            msg(e.message + " Entre novamente para consultar a reserva.");
-        }finally{
-            ocupado = false;
-            atualizarBotoes();
-        }
-    };
+    el("nex-pro").onclick = ()=>abrirCheckout("PRO");
+    el("nex-elite").onclick = ()=>abrirCheckout("ELITE");
 })();
 </script>
 </section>
