@@ -248,12 +248,19 @@ footer a {
     margin-bottom: 30px;
 }
 </style>
-</head>
+<style id="sn-account-layout">
+.sn-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 8%}
+.sn-header [hidden]{display:none!important}.sn-header a{text-decoration:none}.sn-header nav,.sn-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.sn-header nav a{color:#b8c5d6}.sn-actions button{padding:12px 20px;border:1px solid #00ff88;border-radius:8px;background:transparent;color:#00ff88;font-weight:bold;cursor:pointer}.sn-actions #sn-create{background:#00ff88;color:#05080f}
+#sn-dialog{width:min(480px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px solid #294657;border-radius:16px;background:#0c1422;color:white;overflow:auto;text-align:center}#sn-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#sn-dialog #nex-login{position:relative;max-width:none;margin:0;border:0;padding:40px 24px 24px}#sn-close{position:absolute;right:12px;top:8px;background:transparent;border:0;color:white;font-size:28px;cursor:pointer}#sn-dialog a{color:#00bfff}#sn-dialog button:focus-visible,.sn-header button:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:600px){.sn-header{justify-content:center;padding:16px;gap:14px}.sn-header .logo{width:100%;text-align:center;font-size:25px}.sn-header nav,.sn-actions{justify-content:center;gap:10px}}
+</style></head>
 
 <body>
 
-<header>
-    <div class="logo">StreamNex AI</div><a href="#planos-streamnex" style="color:#00ff88;margin:15px">Planos e assinaturas</a>
+<header class="sn-header">
+<a class="logo" href="#download">StreamNex AI</a>
+<nav aria-label="Menu principal"><a href="#recursos">Recursos</a><a href="#planos-streamnex">Planos</a></nav>
+<div class="sn-actions"><button id="sn-enter" type="button">Entrar</button><button id="sn-create" type="button">Criar conta</button></div>
 </header>
 
 <div class="hero" id="download">
@@ -305,7 +312,7 @@ footer a {
 
 </div>
 
-<section>
+<section id="recursos">
 
     <h2>Conheça nossos recursos</h2>
 
@@ -463,8 +470,8 @@ Assinar agora
 </div>
 
 <div class="nex-pontos-info"><h3>Como funcionam os pontos?</h3><p>Os pontos do seu plano são compartilhados entre cortes inteligentes e legendas automáticas. Cortes manuais e exportação não consomem pontos. Consulte o custo informado no aplicativo antes de iniciar o processamento.</p><p>Os planos pagos têm renovação mensal manual via Pix, sem cobrança automática.</p></div>
-<div id="nex-login">
-<h3>Acesse sua conta StreamNex AI</h3>
+<dialog id="sn-dialog" aria-labelledby="sn-title"><div id="nex-login"><button type="button" id="sn-close" aria-label="Fechar janela">×</button>
+<h3 id="sn-title">Acesse sua conta StreamNex AI</h3>
 
 <form id="nex-form">
 <input id="nex-email" type="email"
@@ -536,7 +543,7 @@ Entre com a mesma conta utilizada no aplicativo.
 <a id="nex-retomar" class="nex-btn" hidden>
 Retomar pagamento pendente
 </a>
-</div>
+</div></dialog>
 
 <p>Pagamento via Mercado Pago.</p>
 <p>Pix: pagamento mensal avulso, sem renovação automática. Cartão: em breve.</p>
@@ -564,6 +571,27 @@ Retomar pagamento pendente
         for(const id of ["nex-pix-pay","nex-checkout-close","nex-sair","nex-pix-check","nex-pix-copy"]) el(id).disabled = ocupado;
     }
 
+    const dialog = el("sn-dialog");
+    function abrirConta(cadastro=false){
+        if(!dialog.open) dialog.showModal();
+        if(!token){
+            el("nex-form").hidden = cadastro;
+            el("nex-cadastro-form").hidden = !cadastro;
+            el("nex-criar").textContent = cadastro ? "Voltar ao login" : "Criar conta gratuita";
+            el("sn-title").textContent = cadastro ? "Crie sua conta StreamNex AI" : "Acesse sua conta StreamNex AI";
+            (cadastro ? el("nex-nome") : el("nex-email")).focus();
+        }
+    }
+    function sincronizarConta(){
+        el("sn-enter").textContent = token ? "Minha conta" : "Entrar";
+        el("sn-create").hidden = Boolean(token);
+        el("sn-title").textContent = token ? "Minha conta StreamNex AI" : "Acesse sua conta StreamNex AI";
+    }
+    el("sn-enter").onclick = ()=>{if(!ocupado) abrirConta(false);};
+    el("sn-create").onclick = ()=>{if(!ocupado) abrirConta(true);};
+    el("sn-close").onclick = ()=>{if(!ocupado) dialog.close();};
+    dialog.addEventListener("cancel",e=>{if(ocupado)e.preventDefault();});
+    dialog.addEventListener("close",()=>{el("nex-password").value="";el("nex-nova-senha").value="";});
     let pixReserva = null;
     const pixInfo = t => { el("nex-pix-info").textContent = t; };
     function limparPix(){
@@ -620,7 +648,7 @@ Retomar pagamento pendente
     }
     async function executarPix(plano){
         if(ocupado) return;
-        if(!token){msg("Entre ou crie sua conta para usar Pix.");el("nex-login").scrollIntoView();return;}
+        if(!token){msg("Entre ou crie sua conta para usar Pix.");abrirConta(false);return;}
         ocupado = true; atualizarBotoes();
         el("nex-pix-area").hidden = false;
         el("nex-pix-area").scrollIntoView({block:"nearest"});
@@ -646,7 +674,8 @@ Retomar pagamento pendente
         el("nex-checkout-price").textContent = plano === "PRO" ? "R$ 29,90 por mês" : "R$ 59,90 por mês";
         el("nex-checkout").hidden = false;
         if(!token) msg("Entre ou crie sua conta para continuar.");
-        el("nex-login").scrollIntoView({block:"start"});
+        abrirConta(false);
+        if(token) el("nex-checkout").scrollIntoView({block:"nearest"});
     }
     el("nex-pix-pay").onclick = ()=>executarPix(planoEscolhido);
     el("nex-checkout-close").onclick = ()=>{el("nex-checkout").hidden=true;planoEscolhido=null;};
@@ -717,8 +746,7 @@ Retomar pagamento pendente
 
     
 el("nex-criar").onclick = ()=>{
-    el("nex-cadastro-form").hidden =
-        !el("nex-cadastro-form").hidden;
+    if(!ocupado) abrirConta(el("nex-cadastro-form").hidden);
 };
 
 el("nex-cadastro-form").onsubmit = async e=>{
@@ -760,7 +788,7 @@ el("nex-cadastro-form").onsubmit = async e=>{
             el("nex-novo-email").value.trim();
 
         el("nex-cadastro-form").reset();
-        el("nex-cadastro-form").hidden = true;
+        abrirConta(false);
 
         msg("Confira seu e-mail para confirmar a conta. Depois, volte ao site e entre.");
 
@@ -809,6 +837,7 @@ el("nex-form").addEventListener("submit",async e=>{
 el("nex-cadastro").hidden = true;
             el("nex-sair").hidden = false;
 
+            sincronizarConta();
             await status();
 
         }catch(e){
@@ -835,6 +864,8 @@ el("nex-cadastro").hidden = false;
         el("nex-retomar").hidden = true;
         el("nex-retomar").removeAttribute("href");
         atualizarBotoes();
+        sincronizarConta();
+        abrirConta(false);
         msg("Sessao encerrada.");
 
         if(anterior){
