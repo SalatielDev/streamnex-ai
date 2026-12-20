@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="pt-BR"><head>
+<!doctype html><html lang="pt-BR"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>StreamNex • Owner Control</title><style>
 *{box-sizing:border-box}body{margin:0;background:#050910;color:#e4f5fa;font:15px system-ui,sans-serif}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 0,#005a5040,transparent 60%),repeating-linear-gradient(90deg,transparent 0 59px,#00ff8809 60px),repeating-linear-gradient(0deg,transparent 0 59px,#00ff8809 60px);z-index:-1}main{max-width:1250px;margin:auto;padding:28px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,h3{margin:0 0 14px}h1{color:#00ff99;letter-spacing:2px;text-shadow:0 0 24px #00ff8860}small,p{color:#9cb9c8}section,.tile{background:linear-gradient(130deg,#10232e,#0a111d);border:1px solid #24534e;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 0 25px #00ff8809}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px}.hero svg{width:240px;max-width:40%;filter:drop-shadow(0 0 12px #00ff88)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.tile{margin:0;padding:20px}.number{font-size:32px;color:#00ff99;font-weight:800}button,input{font:inherit;border-radius:9px;padding:12px;border:1px solid #24534e}button{background:#00ff99;color:#04150f;font-weight:700;cursor:pointer}button:disabled{opacity:.5}input{background:#08121e;color:white;width:100%;margin:8px 0}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#6deaff;text-decoration:none;padding:10px}#login{max-width:440px;margin:12vh auto}#status{white-space:pre-wrap;color:#ffd18b}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:12px;border-bottom:1px solid #203744;overflow-wrap:anywhere}th{color:#65e6f9}article{border-bottom:1px solid #203744;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.orbit{transform-origin:120px 90px;animation:spin 20s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.orbit{animation:none}}[hidden]{display:none!important}
 
@@ -101,9 +101,42 @@ body{font-family:system-ui,sans-serif} main{padding:28px 32px!important} body:ha
     }
 }
 </style>
-<style>select{padding:10px;border-radius:8px;margin:6px 8px 6px 0} .v6bar{height:10px;background:#66c6d8;border-radius:5px;margin:8px 0} #mon-data .tile{min-height:80px} #mensagens select{max-width:180px} button{margin:3px} </style></head><body><main><header><div><h1>STREAMNEX AI</h1><small>O W N E R • C O N T R O L</small></div><button id="sair" hidden>Sair</button></header><p id="status" role="status"></p><section id="login"><h2>Acesso do fundador</h2><form id="form"><input id="email" type="email" placeholder="E-mail" required autocomplete="username"><input id="senha" type="password" placeholder="Senha" required autocomplete="current-password"><button>Entrar na central</button></form></section><div id="painel" hidden><nav><div class="brand">STREAMNEX AI<small>OWNER CONTROL V6</small></div><a href="#visao">Visão geral</a><a href="#usuarios">Usuários</a><a href="#feedback">Feedback</a><a href="#financeiro">Financeiro</a><a href="#convites">Convites BETA</a><a href="#monitoramento">Monitoramento</a><a href="#atualizacoes">Atualizações</a></nav><section class="hero" id="visao"><div><small>ÃREA EXCLUSIVA DO FUNDADOR</small><h2>Central de comando</h2><p>Monitoramento da plataforma • BETA</p><button id="atualizar">Atualizar agora</button> <small id="hora"></small></div><svg viewBox="0 0 240 180" fill="none" aria-label="Núcleo holográfico"><g stroke="#00ff99"><circle cx="120" cy="90" r="65" opacity=".4"/><circle cx="120" cy="90" r="50"/><g class="orbit"><circle cx="120" cy="90" r="78" stroke-dasharray="20 12"/><path d="M42 90H198M120 12V168" opacity=".4"/></g><path d="M120 48L157 69V111L120 132L83 111V69Z M83 69L120 90L157 69M120 90V132" stroke-width="2"/></g></svg></section><div class="grid" id="metricas"></div><section id="usuarios"><h2>Gerenciamento de usuários</h2><select id="user-plan"><option value="">Todos os planos</option><option>FREE</option><option>PRO</option><option>ELITE</option></select><select id="user-beta"><option value="">Todos os acessos</option><option value="true">Ativo</option><option value="false">Bloqueado</option><option value="null">Sem convite</option></select><input id="busca" placeholder="Buscar nome ou e-mail"><button id="exportar">Exportar CSV</button><div class="scroll"><table><thead><tr><th>Nome / e-mail</th><th>Plano</th><th>Pontos</th><th>BETA</th><th>Ação</th></tr></thead><tbody id="linhas"></tbody></table></div></section><section id="feedback"><h2>Central de feedback</h2><input id="fb-search" placeholder="Pesquisar feedbacks"><select id="fb-state"><option value="">Todos os estados</option><option>Aberto</option><option>Em andamento</option><option>Resolvido</option></select><div id="mensagens"></div></section><section id="financeiro"><small>STREAMNEX FINANCE</small><h2>Central financeira</h2><p id="fin-status" role="status">Aguardando consulta.</p><div class="grid" id="fin-metricas"></div><p id="planos"></p><p>Consulta somente leitura. Até 200 registros recentes por tabela; indicadores calculados no banco.</p><button id="fin-exportar" disabled>Exportar pagamentos CSV</button><div id="fin-chart" class="grid"></div><input id="fin-search" placeholder="Filtrar registros financeiros"><div id="fin-tabelas"></div></section><section id="convites"><h2>Convites BETA</h2><p id="convite-resumo">Aguardando dados.</p><a href="#usuarios">Gerenciar acesso dos testadores</a><p>Gerar convites de uso unico. Copie os codigos antes de sair.</p><label>Quantidade <input id="cv-q" type="number" min="1" max="50" value="1"></label> <label>Validade em dias <input id="cv-d" type="number" min="1" max="365" value="30"></label> <button id="cv-gerar">Gerar convites</button> <button id="cv-atualizar">Atualizar lista</button><p id="cv-status" role="status"></p><textarea id="cv-codigos" readonly hidden rows="5" style="width:100%"></textarea><input id="cv-search" placeholder="Filtrar referência ou situação"><div id="cv-lista"></div></section><section id="monitoramento"><h2>Monitoramento</h2><p id="conexao-status">Aguardando consulta administrativa.</p><div id="mon-data"></div><h3>Auditoria administrativa</h3><div id="audit-data"></div><p>Discord: integração configurada. A entrega das notificações não é verificada por este painel.</p></section><section id="atualizacoes"><h2>Atualizações publicadas</h2><p id="release-status">Aguardando consulta ao GitHub.</p><button id="release-refresh">Consultar versões</button><div id="release-list"></div></section></div></main><script type="module">
+<style>select{padding:10px;border-radius:8px;margin:6px 8px 6px 0} .v6bar{height:10px;background:#66c6d8;border-radius:5px;margin:8px 0} #mon-data .tile{min-height:80px} #mensagens select{max-width:180px} button{margin:3px} </style></head><body><main><header><div><h1>STREAMNEX AI</h1><small>O W N E R • C O N T R O L</small></div><button id="sair" hidden>Sair</button></header><p id="status" role="status"></p><section id="login"><h2>Acesso do fundador</h2><form id="form"><input id="email" type="email" placeholder="E-mail" required autocomplete="username"><input id="senha" type="password" placeholder="Senha" required autocomplete="current-password"><button>Entrar na central</button></form></section><div id="painel" hidden><nav><div class="brand">STREAMNEX AI<small>OWNER CONTROL V7</small></div><a href="#visao">Visão geral</a><a href="#usuarios">Usuários</a><a href="#feedback">Feedback</a><a href="#financeiro">Financeiro</a><a href="#nex-tester">NEX Tester</a><a href="#convites">Convites antigos</a><a href="#monitoramento">Monitoramento</a><a href="#atualizacoes">Atualizações</a></nav><section class="hero" id="visao"><div><small>ÃREA EXCLUSIVA DO FUNDADOR</small><h2>Central de comando</h2><p>Monitoramento da plataforma • BETA</p><button id="atualizar">Atualizar agora</button> <small id="hora"></small></div><svg viewBox="0 0 240 180" fill="none" aria-label="Núcleo holográfico"><g stroke="#00ff99"><circle cx="120" cy="90" r="65" opacity=".4"/><circle cx="120" cy="90" r="50"/><g class="orbit"><circle cx="120" cy="90" r="78" stroke-dasharray="20 12"/><path d="M42 90H198M120 12V168" opacity=".4"/></g><path d="M120 48L157 69V111L120 132L83 111V69Z M83 69L120 90L157 69M120 90V132" stroke-width="2"/></g></svg></section><div class="grid" id="metricas"></div><section id="usuarios"><h2>Gerenciamento de usuários</h2><select id="user-plan"><option value="">Todos os planos</option><option>FREE</option><option>PRO</option><option>ELITE</option></select><select id="user-beta"><option value="">Todos os acessos</option><option value="true">Ativo</option><option value="false">Bloqueado</option><option value="null">Sem convite</option></select><input id="busca" placeholder="Buscar nome ou e-mail"><button id="exportar">Exportar CSV</button><div class="scroll"><table><thead><tr><th>Nome / e-mail</th><th>Plano</th><th>Pontos</th><th>BETA</th><th>Ação</th></tr></thead><tbody id="linhas"></tbody></table></div></section><section id="feedback"><h2>Central de feedback</h2><input id="fb-search" placeholder="Pesquisar feedbacks"><select id="fb-state"><option value="">Todos os estados</option><option>Aberto</option><option>Em andamento</option><option>Resolvido</option></select><div id="mensagens"></div></section><section id="financeiro"><small>STREAMNEX FINANCE</small><h2>Central financeira</h2><p id="fin-status" role="status">Aguardando consulta.</p><div class="grid" id="fin-metricas"></div><p id="planos"></p><p>Consulta somente leitura. Até 200 registros recentes por tabela; indicadores calculados no banco.</p><button id="fin-exportar" disabled>Exportar pagamentos CSV</button><div id="fin-chart" class="grid"></div><input id="fin-search" placeholder="Filtrar registros financeiros"><div id="fin-tabelas"></div></section><section id="convites"><h2>Convites BETA</h2><p id="convite-resumo">Aguardando dados.</p><a href="#usuarios">Gerenciar acesso dos testadores</a><p>Gerar convites de uso unico. Copie os codigos antes de sair.</p><label>Quantidade <input id="cv-q" type="number" min="1" max="50" value="1"></label> <label>Validade em dias <input id="cv-d" type="number" min="1" max="365" value="30"></label> <button id="cv-gerar">Gerar convites</button> <button id="cv-atualizar">Atualizar lista</button><p id="cv-status" role="status"></p><textarea id="cv-codigos" readonly hidden rows="5" style="width:100%"></textarea><input id="cv-search" placeholder="Filtrar referência ou situação"><div id="cv-lista"></div></section>
+<!-- STREAMNEX_NEX_TESTER_V7 -->
+<section id="nex-tester">
+    <h2>NEX Beta Tester</h2>
+    <p>Acesso temporario NEX ELITE | 72 horas | 300 pontos</p>
+
+    <div id="nt-metricas" style="display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+        gap:12px;margin:16px 0"></div>
+
+    <article>
+        <h3>Gerenciar convites</h3>
+        <p>Convite individual, gratuito e sem renovacao automatica.</p>
+
+        <button id="nt-gerar" disabled>Gerar convite</button>
+        <button id="nt-atualizar" disabled>Atualizar</button>
+
+        <textarea id="nt-codigo" readonly hidden
+            style="width:100%;margin-top:12px"></textarea>
+
+        <p id="nt-status">Aguardando validacao do servidor.</p>
+    </article>
+
+    <article>
+        <h3>Convites NEX Tester</h3>
+    <div id="nt-convites"></div>
+    </article>
+    <article>
+    <h3>Testadores cadastrados</h3>
+        <input id="nt-busca" placeholder="Buscar nome ou email">
+        <div id="nt-lista"></div>
+    </article>
+</section>
+<section id="monitoramento"><h2>Monitoramento</h2><p id="conexao-status">Aguardando consulta administrativa.</p><div id="mon-data"></div><h3>Auditoria administrativa</h3><div id="audit-data"></div><p>Discord: integração configurada. A entrega das notificações não é verificada por este painel.</p></section><section id="atualizacoes"><h2>Atualizações publicadas</h2><p id="release-status">Aguardando consulta ao GitHub.</p><button id="release-refresh">Consultar versões</button><div id="release-list"></div></section></div></main><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://zdtmvszcyhefloftxnpw.supabase.co','sb_publishable_tTp-WNl1Ly7XFrVNcVMdDg_dogfaKT8',{auth:{persistSession:false,detectSessionInUrl:false}});const $=id=>document.getElementById(id);let dados=null,timer=null,ocupado=false;const msg=t=>$('status').textContent=t;function el(tag,text){const e=document.createElement(tag);e.textContent=text??'';return e}function ocultar(){clearInterval(timer);dados=null;$('painel').hidden=true;$('sair').hidden=true;$('login').hidden=false;$('linhas').replaceChildren();$('mensagens').replaceChildren();$('metricas').replaceChildren();$('planos').textContent='';limparFinanceiro();limparConvites();$("mon-data").replaceChildren();$("audit-data").replaceChildren();$("fin-chart").replaceChildren();$('convite-resumo').textContent='';$('conexao-status').textContent='';$('release-list').replaceChildren()}async function rpc(nome,args){const {data,error}=await db.rpc(nome,args);if(error)throw error;return data}async function atualizar(){if(ocupado)return;ocupado=true;try{dados=await rpc('streamnex_admin_dados');render();await carregarFinanceiro();await carregarConvites();await carregarV6();$('hora').textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR');msg('')}catch(e){ocultar();await db.auth.signOut();msg('Falha de acesso ou conexão: '+e.message)}finally{ocupado=false}}function render(){const u=dados.usuarios,c=dados.convites;$('convite-resumo').textContent=`Disponíveis: ${c.disponiveis} • Utilizados: ${c.usados}`;$('conexao-status').textContent="Consulta administrativa bem-sucedida às "+new Date().toLocaleTimeString("pt-BR");const m=[['Usuários',u.length],['Testadores ativos',u.filter(x=>x.ativo===true).length],['Convites disponíveis',c.disponiveis],['Convites usados',c.usados],['Feedbacks',dados.feedback.length],['Pontos registrados',dados.pontos]];$('metricas').replaceChildren(...m.map(([k,v])=>{const a=el('div');a.className='tile';const n=el('div',v);n.className='number';a.append(el('small',k),n);return a}));linhas();$('mensagens').replaceChildren(...dados.feedback.map(f=>{const a=el('article');a.append(el('strong',`${f.tipo} • ${f.area} • ${f.nome||'Usuário'}`),el('p',f.descricao),el('small',`${f.versao||''} • ${new Date(f.criado_em).toLocaleString('pt-BR')}`));return a}));if(!dados.feedback.length)$('mensagens').textContent='Nenhum feedback recebido.';$('planos').textContent=['FREE','PRO','ELITE'].map(p=>p+': '+u.filter(x=>String(x.plano).toUpperCase()===p).length).join(' • ')}function linhas(){if(!dados)return;const q=$('busca').value.toLowerCase();$('linhas').replaceChildren(...dados.usuarios.filter(u=>`${u.nome} ${u.email}`.toLowerCase().includes(q)&&(!$ ("user-plan").value||String(u.plano).toUpperCase()===$("user-plan").value)&&(!$ ("user-beta").value||String(u.ativo)===$("user-beta").value)).map(u=>{const tr=el('tr');for(const v of [`${u.nome||''} / ${u.email||''}`,u.plano,u.saldo,u.ativo===null?'Sem convite':u.ativo?'Ativo':'Bloqueado'])tr.append(el('td',v));const td=el('td');if(u.ativo!==null){const b=el('button',u.ativo?'Bloquear':'Liberar');b.onclick=async()=>{if(!confirm('Alterar acesso BETA deste usuário?'))return;b.disabled=true;try{await rpc('streamnex_admin_acesso',{p_id:u.id,p_ativo:!u.ativo});await atualizar()}catch(e){msg(e.message)}finally{b.disabled=false}};td.append(b)}tr.append(td);return tr}))}$('busca').oninput=linhas;$('form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('senha').value});$('senha').value='';if(error)throw error;if(!await rpc('streamnex_admin_autorizado'))throw Error('Conta sem autorização administrativa');await atualizar();if(dados){$('login').hidden=true;$('painel').hidden=false;$('sair').hidden=false;timer=setInterval(atualizar,30000);carregarVersoes()}}catch(e){ocultar();await db.auth.signOut();msg(e.message)}finally{b.disabled=false}};$('sair').onclick=async()=>{ocultar();await db.auth.signOut();msg('Sessão encerrada')};$('atualizar').onclick=atualizar;$('exportar').onclick=()=>{if(!dados)return;const cell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';const csv=[['Nome','Email','Plano','Saldo','Ativo'],...dados.usuarios.map(u=>[u.nome,u.email,u.plano,u.saldo,u.ativo])].map(r=>r.map(cell).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='streamnex-usuarios.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const db=createClient('https://zdtmvszcyhefloftxnpw.supabase.co','sb_publishable_tTp-WNl1Ly7XFrVNcVMdDg_dogfaKT8',{auth:{persistSession:false,detectSessionInUrl:false}});const $=id=>document.getElementById(id);let dados=null,timer=null,ocupado=false;const msg=t=>$('status').textContent=t;function el(tag,text){const e=document.createElement(tag);e.textContent=text??'';return e}function ocultar(){clearInterval(timer);dados=null;$('painel').hidden=true;$('sair').hidden=true;$('login').hidden=false;$('linhas').replaceChildren();$('mensagens').replaceChildren();$('metricas').replaceChildren();$('planos').textContent='';limparFinanceiro();limparConvites();limparNexTester();$("mon-data").replaceChildren();$("audit-data").replaceChildren();$("fin-chart").replaceChildren();$('convite-resumo').textContent='';$('conexao-status').textContent='';$('release-list').replaceChildren()}async function rpc(nome,args){const {data,error}=await db.rpc(nome,args);if(error)throw error;return data}async function atualizar(){if(ocupado)return;ocupado=true;try{dados=await rpc('streamnex_admin_dados');render();await carregarFinanceiro();await carregarConvites();await carregarV6();await carregarNexTester();$('hora').textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR');msg('')}catch(e){ocultar();await db.auth.signOut();msg('Falha de acesso ou conexão: '+e.message)}finally{ocupado=false}}function render(){const u=dados.usuarios,c=dados.convites;$('convite-resumo').textContent=`Disponíveis: ${c.disponiveis} • Utilizados: ${c.usados}`;$('conexao-status').textContent="Consulta administrativa bem-sucedida às "+new Date().toLocaleTimeString("pt-BR");const m=[['Usuários',u.length],['Testadores ativos',u.filter(x=>x.ativo===true).length],['Convites disponíveis',c.disponiveis],['Convites usados',c.usados],['Feedbacks',dados.feedback.length],['Pontos registrados',dados.pontos]];$('metricas').replaceChildren(...m.map(([k,v])=>{const a=el('div');a.className='tile';const n=el('div',v);n.className='number';a.append(el('small',k),n);return a}));linhas();$('mensagens').replaceChildren(...dados.feedback.map(f=>{const a=el('article');a.append(el('strong',`${f.tipo} • ${f.area} • ${f.nome||'Usuário'}`),el('p',f.descricao),el('small',`${f.versao||''} • ${new Date(f.criado_em).toLocaleString('pt-BR')}`));return a}));if(!dados.feedback.length)$('mensagens').textContent='Nenhum feedback recebido.';$('planos').textContent=['FREE','PRO','ELITE'].map(p=>p+': '+u.filter(x=>String(x.plano).toUpperCase()===p).length).join(' • ')}function linhas(){if(!dados)return;const q=$('busca').value.toLowerCase();$('linhas').replaceChildren(...dados.usuarios.filter(u=>`${u.nome} ${u.email}`.toLowerCase().includes(q)&&(!$ ("user-plan").value||String(u.plano).toUpperCase()===$("user-plan").value)&&(!$ ("user-beta").value||String(u.ativo)===$("user-beta").value)).map(u=>{const tr=el('tr');for(const v of [`${u.nome||''} / ${u.email||''}`,u.plano,u.saldo,u.ativo===null?'Sem convite':u.ativo?'Ativo':'Bloqueado'])tr.append(el('td',v));const td=el('td');if(u.ativo!==null){const b=el('button',u.ativo?'Bloquear':'Liberar');b.onclick=async()=>{if(!confirm('Alterar acesso BETA deste usuário?'))return;b.disabled=true;try{await rpc('streamnex_admin_acesso',{p_id:u.id,p_ativo:!u.ativo});await atualizar()}catch(e){msg(e.message)}finally{b.disabled=false}};td.append(b)}tr.append(td);return tr}))}$('busca').oninput=linhas;$('form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('senha').value});$('senha').value='';if(error)throw error;if(!await rpc('streamnex_admin_autorizado'))throw Error('Conta sem autorização administrativa');await atualizar();if(dados){$('login').hidden=true;$('painel').hidden=false;$('sair').hidden=false;timer=setInterval(atualizar,30000);carregarVersoes()}}catch(e){ocultar();await db.auth.signOut();msg(e.message)}finally{b.disabled=false}};$('sair').onclick=async()=>{ocultar();await db.auth.signOut();msg('Sessão encerrada')};$('atualizar').onclick=atualizar;$('exportar').onclick=()=>{if(!dados)return;const cell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';const csv=[['Nome','Email','Plano','Saldo','Ativo'],...dados.usuarios.map(u=>[u.nome,u.email,u.plano,u.saldo,u.ativo])].map(r=>r.map(cell).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='streamnex-usuarios.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 async function carregarVersoes(){try{const r=await fetch('https://api.github.com/repos/SalatielDev/streamnex-ai/releases?per_page=30');if(!r.ok)throw Error('GitHub indisponível');const lista=await r.json();if(!dados)return;const links=lista.filter(x=>!x.draft).map(x=>{const a=el('a',`${x.name||x.tag_name} • ${new Date(x.published_at).toLocaleDateString('pt-BR')}`);a.href='https://github.com/SalatielDev/streamnex-ai/releases/tag/'+encodeURIComponent(x.tag_name);a.target='_blank';a.rel='noopener noreferrer';return a});$('release-list').replaceChildren(...links);$('release-status').textContent=links.length?'Histórico obtido do GitHub.':'Nenhuma versão encontrada.'}catch(e){$('release-status').textContent='Não foi possível consultar o GitHub agora.'}}
 
@@ -130,6 +163,309 @@ let v6feedback={};
 function feedbackV6(){if(!dados)return;const q=$('fb-search').value.toLowerCase(),st=$('fb-state').value;const rows=dados.feedback.filter(f=>JSON.stringify(f).toLowerCase().includes(q)&&(!st||(v6feedback[f.id]?.estado||'Aberto')===st));$('mensagens').replaceChildren(...rows.map(f=>{const a=el('article');a.append(el('strong',`${f.tipo} • ${f.area} • ${f.nome||'Usuário'}`),el('p',f.descricao),el('small',dataFin(f.criado_em)));const state=el('select'),priority=el('select');for(const x of ['Aberto','Em andamento','Resolvido'])state.append(el('option',x));for(const x of ['Normal','Alta','Crítica'])priority.append(el('option',x));state.value=v6feedback[f.id]?.estado||'Aberto';priority.value=v6feedback[f.id]?.prioridade||'Normal';const b=el('button','Salvar classificação');b.onclick=async()=>{b.disabled=true;try{await rpc('streamnex_admin_v6_feedback',{p_id:f.id,p_estado:state.value,p_prioridade:priority.value});await carregarV6()}catch(e){msg(e.message)}finally{b.disabled=false}};a.append(state,priority,b);return a}));}
 $('fb-search').oninput=feedbackV6;$('fb-state').onchange=feedbackV6;
 async function carregarV6(){const sessao=dados;try{const x=await rpc('streamnex_admin_v6_monitor');if(!dados||dados!==sessao)return;v6feedback=Object.fromEntries(x.feedback.map(f=>[f.feedback_id,f]));feedbackV6();$('conexao-status').textContent='Banco respondeu em '+new Date().toLocaleString('pt-BR');$('mon-data').replaceChildren(tabelaFin('Automações',[['Nome','nome'],['Agenda','agenda'],['Ativo','ativo',v=>v?'Sim':'Não'],['Último resultado','resultado'],['Última execução','ultima',dataFin]],x.jobs),tabelaFin('Fila Discord',[['Canal','canal'],['Estado','estado'],['Total','total']],x.discord),tabelaFin('Fila financeira',[['Estado','estado'],['Total','total']],x.financeiro));$('audit-data').replaceChildren(tabelaFin('Últimas operações registradas',[['Operação','operacao'],['Data','criado_em',dataFin]],x.auditoria));$('fin-chart').replaceChildren(...x.pagamentos.map(r=>{const a=el('div');a.className='tile';a.append(el('small',r.status),el('h3',moeda(r.total)));const bar=el('div');bar.className='v6bar';bar.style.width=(100*r.total/Math.max(1,...x.pagamentos.map(y=>y.total)))+'%';a.append(bar,el('small',r.quantidade+' registros de teste'));return a}));filtrarTabela('fin-tabelas',$('fin-search').value);filtrarTabela('cv-lista',$('cv-search').value)}catch(e){$('conexao-status').textContent='Monitoramento indisponível';$('mon-data').replaceChildren();$('audit-data').replaceChildren();$('fin-chart').replaceChildren();}}
+
+// STREAMNEX_NEX_TESTER_JS
+const ntHabilitado = true;
+let ntBusy = false;
+let ntEpoch = 0;
+
+function limparNexTester(){
+    ntEpoch++;
+    $('nt-convites').replaceChildren();
+    $('nt-codigo').value='';
+    $('nt-codigo').hidden=true;
+    $('nt-lista').replaceChildren();
+    $('nt-metricas').replaceChildren();
+    $('nt-busca').value='';
+    $('nt-status').textContent='Aguardando consulta.';
+}
+
+
+async function carregarConvitesNex(){
+    if(!dados || !ntHabilitado)return;
+
+    const epoch=ntEpoch;
+
+    try{
+        const rows=await rpc('streamnex_tester_admin_convites');
+
+        if(!dados || epoch!==ntEpoch)return;
+
+        const table=el('table');
+        const head=el('thead');
+        const hr=el('tr');
+
+        for(const x of [
+            'Referencia','Criado','Validade','Situacao','Acao'
+        ]){
+            hr.append(el('th',x));
+        }
+
+        head.append(hr);
+        table.append(head);
+
+        const body=el('tbody');
+
+        for(const r of rows){
+            const tr=el('tr');
+
+            for(const x of [
+                r.id.slice(0,12),
+                dataFin(r.criado_em),
+                dataFin(r.resgatar_ate),
+                r.situacao
+            ]){
+                tr.append(el('td',x));
+            }
+
+            const td=el('td');
+
+            if(r.situacao==='Disponivel'){
+                const b=el('button','Revogar convite');
+
+                b.onclick=async()=>{
+                    if(!confirm('Revogar este convite?'))return;
+
+                    b.disabled=true;
+
+                    try{
+                        const ok=await rpc(
+                            'streamnex_tester_admin_revogar_convite',
+                            {p_id:r.id}
+                        );
+
+                        if(ok!==true)
+                            throw Error('Convite indisponivel.');
+
+                        await carregarConvitesNex();
+
+                    }catch(e){
+                        if(epoch===ntEpoch)
+                            $('nt-status').textContent=e.message;
+                    }finally{
+                        b.disabled=false;
+                    }
+                };
+
+                td.append(b);
+            }
+
+            tr.append(td);
+            body.append(tr);
+        }
+
+        table.append(body);
+
+        const wrap=el('div');
+        wrap.className='scroll';
+        wrap.append(table);
+
+        $('nt-convites').replaceChildren(wrap);
+
+    }catch(e){
+        if(epoch===ntEpoch){
+            $('nt-convites').replaceChildren(
+                el('p','Convites indisponiveis.')
+            );
+        }
+    }
+}
+
+async function carregarNexTester(){
+    if(!dados || !ntHabilitado) return;
+
+    const epoch=ntEpoch;
+
+    try{
+        const rows=await rpc('streamnex_tester_admin_listar');
+        await carregarConvitesNex();
+
+        if(!dados || epoch!==ntEpoch) return;
+
+        if(!Array.isArray(rows)){
+            throw Error('Resposta invalida.');
+        }
+
+        const metricas=[
+            ['Testadores',rows.length],
+            ['Ativos',rows.filter(r=>r.situacao==='Ativo').length],
+            ['Expirados',rows.filter(r=>r.situacao==='Expirado').length],
+            ['Revogados',rows.filter(r=>r.situacao==='Revogado').length]
+        ];
+
+        $('nt-metricas').replaceChildren(
+            ...metricas.map(([k,v])=>{
+                const a=el('div');
+                a.className='tile';
+
+                const n=el('div',v);
+                n.className='number';
+
+                a.append(el('small',k),n);
+                return a;
+            })
+        );
+
+        const table=el('table');
+        const head=el('thead');
+        const hr=el('tr');
+
+        for(const x of [
+            'Usuario','Saldo','Ativacao',
+            'Expiracao','Situacao','Acoes'
+        ]){
+            hr.append(el('th',x));
+        }
+
+        head.append(hr);
+        table.append(head);
+
+        const body=el('tbody');
+
+        for(const r of rows){
+            const tr=el('tr');
+
+            for(const x of [
+                (r.nome||'')+' / '+(r.email||''),
+                r.saldo+'/300',
+                dataFin(r.ativado_em),
+                dataFin(r.expira_em),
+                r.situacao
+            ]){
+                tr.append(el('td',x));
+            }
+
+            const td=el('td');
+
+            if(r.situacao==='Ativo'){
+                const prorrogar=el('button','Prorrogar');
+                const revogar=el('button','Revogar');
+
+                prorrogar.onclick=async()=>{
+                    const valor=prompt('Horas adicionais (1 a 72):','24');
+
+                    if(valor===null)return;
+
+                    const horas=Number(valor);
+
+                    if(!Number.isInteger(horas)||horas<1||horas>72){
+                        alert('Informe entre 1 e 72 horas.');
+                        return;
+                    }
+
+                    if(!confirm('Prorrogar este beneficio?'))return;
+
+                    prorrogar.disabled=true;
+
+                    try{
+                        await rpc('streamnex_tester_admin_prorrogar',{
+                            p_usuario:r.usuario_id,
+                            p_horas:horas
+                        });
+
+                        await carregarNexTester();
+                    }catch(e){
+                        if(epoch===ntEpoch)
+                            $('nt-status').textContent=e.message;
+                    }finally{
+                        prorrogar.disabled=false;
+                    }
+                };
+
+                revogar.onclick=async()=>{
+                    if(!confirm('Revogar o beneficio deste testador?'))return;
+
+                    revogar.disabled=true;
+
+                    try{
+                        const ok=await rpc('streamnex_tester_admin_revogar',{
+                            p_usuario:r.usuario_id
+                        });
+
+                        if(ok!==true)throw Error('Revogacao nao confirmada.');
+
+                        await carregarNexTester();
+                    }catch(e){
+                        if(epoch===ntEpoch)
+                            $('nt-status').textContent=e.message;
+                    }finally{
+                        revogar.disabled=false;
+                    }
+                };
+
+                td.append(prorrogar,revogar);
+            }
+
+            tr.append(td);
+            body.append(tr);
+        }
+
+        table.append(body);
+
+        const wrap=el('div');
+        wrap.className='scroll';
+        wrap.append(table);
+
+        $('nt-lista').replaceChildren(wrap);
+
+        filtrarTabela('nt-lista',$('nt-busca').value);
+
+        $('nt-status').textContent=
+            'Atualizado '+new Date().toLocaleTimeString('pt-BR');
+
+    }catch(e){
+        if(epoch!==ntEpoch)return;
+
+        $('nt-lista').replaceChildren();
+        $('nt-metricas').replaceChildren();
+        $('nt-status').textContent='NEX Tester indisponivel.';
+    }
+}
+
+$('nt-busca').oninput=()=>{
+    filtrarTabela('nt-lista',$('nt-busca').value);
+};
+
+$('nt-atualizar').onclick=carregarNexTester;
+
+$('nt-gerar').onclick=async()=>{
+    if(!dados || !ntHabilitado || ntBusy)return;
+
+    if(!confirm('Gerar convite individual? Copie o codigo anterior primeiro.'))return;
+
+    ntBusy=true;
+    const epoch=ntEpoch;
+    $('nt-gerar').disabled=true;
+
+    try{
+        const codigo=await rpc('streamnex_tester_criar_convite');
+
+        if(!dados || epoch!==ntEpoch)return;
+
+        if(typeof codigo!=='string' || !/^NEX-[A-F0-9]{32}$/.test(codigo)){
+            throw Error('Codigo invalido.');
+        }
+
+        await carregarConvitesNex();
+        if(!dados || epoch!==ntEpoch)return;
+        $('nt-codigo').value=codigo;
+        $('nt-codigo').hidden=false;
+
+        $('nt-status').textContent=
+            'Convite criado. Copie e envie ao testador.';
+
+    }catch(e){
+        if(epoch===ntEpoch)
+            $('nt-status').textContent=e.message;
+    }finally{
+        ntBusy=false;
+        $('nt-gerar').disabled=!ntHabilitado;
+    }
+};
+
+$('nt-gerar').disabled=!ntHabilitado;
+$('nt-atualizar').disabled=!ntHabilitado;
+
 </script><script id="financeiro-status-ptbr">
 (() => {
     const status = {
